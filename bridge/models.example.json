@@ -1,0 +1,34 @@
+[
+  {
+    "id": "neon",
+    "label": "Gemini Neon",
+    "provider": "antigravity",
+    "model": "gemini-4-neon",
+    "optionKey": "thought_level",
+    "levels": ["low", "medium", "high"]
+  },
+  {
+    "id": "astra",
+    "label": "GPT-6.3 Astra",
+    "provider": "codex",
+    "model": "gpt-6.3-astra",
+    "optionKey": "reasoningEffort",
+    "levels": ["low", "medium", "high"]
+  },
+  {
+    "id": "opus",
+    "label": "Claude Opus 5.6",
+    "provider": "claudeAgent",
+    "model": "claude-opus-5-6",
+    "optionKey": "effort",
+    "levels": ["low", "medium", "high"]
+  },
+  {
+    "id": "fable",
+    "label": "Claude Fable 5.2",
+    "provider": "claudeAgent",
+    "model": "claude-fable-5-2",
+    "optionKey": "effort",
+    "levels": ["low", "medium", "high"]
+  }
+]

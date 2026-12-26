@@ -1,0 +1,283 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/obsidian"
+    android:orientation="vertical"
+    android:paddingHorizontal="@dimen/screen_margin">
+
+    <!-- Top bar -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            style="@style/Neon.Text"
+            android:accessibilityHeading="true"
+            android:fontFamily="sans-serif-medium"
+            android:text="@string/app_name"
+            android:textSize="24sp" />
+
+        <TextView
+            android:id="@+id/model_badge"
+            style="@style/Neon.Text"
+            android:layout_marginStart="12dp"
+            android:background="@drawable/bg_pill"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="5dp"
+            android:textColor="@color/emerald"
+            android:textSize="13sp"
+            android:visibility="gone"
+            tools:text="Neon · Low"
+            tools:visibility="visible" />
+
+        <Space
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
+
+        <ImageButton
+            android:id="@+id/settings_button"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginEnd="-12dp"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/settings"
+            android:src="@drawable/ic_settings" />
+    </LinearLayout>
+
+    <!-- Status -->
+    <LinearLayout
+        android:id="@+id/status_row"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:minHeight="36dp"
+        android:orientation="horizontal">
+
+        <View
+            android:id="@+id/status_dot"
+            android:layout_width="10dp"
+            android:layout_height="10dp"
+            android:background="@drawable/bg_dot"
+            android:backgroundTint="@color/idle_dot" />
+
+        <TextView
+            android:id="@+id/status_text"
+            style="@style/Neon.Text.Small"
+            android:layout_width="0dp"
+            android:layout_marginStart="10dp"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textSize="15sp"
+            tools:text="RayNeo iO · Connected" />
+
+        <TextView
+            android:id="@+id/battery_pill"
+            style="@style/Neon.Text"
+            android:layout_marginStart="12dp"
+            android:background="@drawable/bg_pill"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="5dp"
+            android:textSize="13sp"
+            android:visibility="gone"
+            tools:text="99%"
+            tools:visibility="visible" />
+    </LinearLayout>
+
+    <!-- At most one banner -->
+    <LinearLayout
+        android:id="@+id/banner"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:accessibilityLiveRegion="polite"
+        android:background="@drawable/bg_banner"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="16dp"
+        android:paddingEnd="6dp"
+        android:visibility="gone"
+        tools:visibility="visible">
+
+        <TextView
+            android:id="@+id/banner_text"
+            style="@style/Neon.Text"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:paddingVertical="14dp"
+            android:textColor="@color/amber"
+            android:textSize="15sp"
+            tools:text="Tailscale is off." />
+
+        <Button
+            android:id="@+id/banner_action"
+            style="@style/Neon.Button"
+            android:layout_marginStart="8dp"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:paddingStart="10dp"
+            android:paddingEnd="10dp"
+            android:textColor="@color/amber"
+            tools:text="Open Tailscale" />
+    </LinearLayout>
+
+    <!-- Headline -->
+    <LinearLayout
+        android:id="@+id/headline_area"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="2"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:paddingVertical="12dp">
+
+        <TextView
+            android:id="@+id/headline"
+            style="@style/Neon.Text"
+            android:layout_width="match_parent"
+            android:accessibilityLiveRegion="polite"
+            android:fontFamily="sans-serif-medium"
+            android:gravity="center"
+            android:textSize="30sp"
+            tools:text="Say &quot;Hey RayNeo&quot;" />
+
+        <TextView
+            android:id="@+id/subline"
+            style="@style/Neon.Text.Small"
+            android:layout_width="match_parent"
+            android:layout_marginTop="10dp"
+            android:gravity="center"
+            android:maxLines="3"
+            android:textSize="16sp"
+            android:visibility="gone" />
+    </LinearLayout>
+
+    <!-- Last exchange: hugs its content, scrolls once it runs out of room -->
+    <FrameLayout
+        android:id="@+id/card_area"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="3"
+        android:visibility="gone"
+        tools:visibility="visible">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom"
+            android:background="@drawable/bg_card"
+            android:orientation="vertical"
+            android:paddingTop="16dp"
+            android:paddingBottom="10dp">
+
+            <ScrollView
+                android:id="@+id/card_scroll"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:fadingEdgeLength="20dp"
+                android:requiresFadingEdge="vertical">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="18dp">
+
+                    <TextView
+                        style="@style/Neon.Text.Small"
+                        android:text="@string/you"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        android:id="@+id/prompt_text"
+                        style="@style/Neon.Text"
+                        android:layout_width="match_parent"
+                        android:layout_marginTop="2dp"
+                        android:textIsSelectable="true"
+                        tools:text="What's on my calendar?" />
+
+                    <TextView
+                        android:id="@+id/reply_label"
+                        style="@style/Neon.Text.Small"
+                        android:layout_marginTop="14dp"
+                        android:text="@string/app_name"
+                        android:textColor="@color/emerald"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        android:id="@+id/reply_text"
+                        style="@style/Neon.Text"
+                        android:layout_width="match_parent"
+                        android:layout_marginTop="2dp"
+                        android:lineSpacingMultiplier="1.15"
+                        android:textIsSelectable="true"
+                        android:textSize="17sp"
+                        tools:text="Standup at 8, then you're free until lunch." />
+                </LinearLayout>
+            </ScrollView>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:minHeight="48dp"
+                android:orientation="horizontal"
+                android:paddingStart="18dp"
+                android:paddingEnd="10dp">
+
+                <TextView
+                    android:id="@+id/exchange_time"
+                    style="@style/Neon.Text.Small"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:textSize="13sp"
+                    tools:text="7:45 PM" />
+
+                <Button
+                    android:id="@+id/shot_button"
+                    style="@style/Neon.Button"
+                    android:text="@string/save_hud_shot" />
+            </LinearLayout>
+        </LinearLayout>
+    </FrameLayout>
+
+    <TextView
+        android:id="@+id/voice_chip"
+        style="@style/Neon.Text.Small"
+        android:layout_gravity="center_horizontal"
+        android:background="?android:attr/selectableItemBackground"
+        android:gravity="center"
+        android:minHeight="48dp"
+        android:paddingHorizontal="16dp"
+        android:visibility="gone"
+        tools:text="Voice: on this phone"
+        tools:visibility="visible" />
+
+    <Button
+        android:id="@+id/primary_button"
+        style="@style/Neon.Button.Primary"
+        android:layout_marginTop="8dp"
+        tools:text="Connect my glasses" />
+
+    <!-- Only shown while the primary button says "Try again" -->
+    <Button
+        android:id="@+id/secondary_off"
+        style="@style/Neon.Button"
+        android:layout_width="match_parent"
+        android:background="?android:attr/selectableItemBackground"
+        android:text="@string/turn_off"
+        android:textColor="@color/text_secondary"
+        android:visibility="gone" />
+
+    <Space
+        android:layout_width="1dp"
+        android:layout_height="16dp" />
+</LinearLayout>

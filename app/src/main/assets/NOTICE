@@ -1,0 +1,46 @@
+T3 RayNeo Lens — Standalone Hands-Free Smart-Glasses Companion
+
+This project is MIT licensed (see LICENSE) and incorporates or adapts portions
+from the following open-source projects:
+
+1. RayNeo iO HUD
+   Upstream: https://github.com/joey12725/rayneo-io-hud
+   Reference: commit 890c141
+   Copyright (c) 2026 RayNeo iO HUD contributors
+   Licensed under the MIT License (see LICENSE).
+
+2. OpenRayneo
+   Upstream: https://github.com/Tobi1chi/OpenRayneo
+   Reference: commit 7f2fc0d (main)
+   Copyright 2026 Tobi1chi
+   Licensed under the Apache License, Version 2.0 (see LICENSE-OpenRayneo).
+   Adapted protocol framing/CRC, protobuf/TLV format, guest BLE authentication,
+   RFCOMM service selection, and Opus TOC timing.
+
+3. OpenRayneo fork by ruchirlives
+   Upstream: https://github.com/ruchirlives/OpenRayneo
+   Reference: commit 1943b92 (android-english-voice)
+   Licensed under the Apache License, Version 2.0 (inherits upstream license).
+   Adapted post-discovery / first-MTU BLE callback gate (BleIdentityGate.kt).
+
+4. sherpa-onnx (Android AAR v2.0.4, downloaded by setup.sh)
+   Upstream: https://github.com/k2-fsa/sherpa-onnx
+   Licensed under the Apache License, Version 2.0, statically linking
+   ONNX Runtime (MIT). Optional on-device OpenAI Whisper base.en weights (MIT)
+   are downloaded at runtime from Hugging Face with SHA-256 verification.
+
+0x0D Native Voice Assistant Wire Protocol Note:
+The 0x0D voice-assistant JSON message shapes in Commands.kt and Events.kt
+(VAD, ASR, state, answer, done, exit) are an independent Kotlin implementation
+of documented RayNeo iO Bluetooth wire facts (originally documented with
+reference to Turbo-IO commit 28a0fef0a42773f38222fcd0db2e0f2852ed4257,
+https://github.com/Turbo1123/Turbo-IO, PolyForm Noncommercial 1.0.0).
+No Turbo-IO implementation code or modified firmware is incorporated.
+
+Android's platform MediaCodec supplies the Opus decoder; no Opus library is
+vendored. The full Apache-2.0 text is provided in LICENSE-OpenRayneo and bundled
+with this NOTICE in app/src/main/assets/.
+
+T3 RayNeo Lens is an unofficial community project and is not affiliated with,
+endorsed by, or sponsored by RayNeo, T3 Code, or Tailscale. No rights to
+RayNeo's stock firmware or on-device resources are claimed.

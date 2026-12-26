@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="obsidian">#FF050B07</color>
+    <color name="surface">#FF0B150E</color>
+    <color name="surface_raised">#FF122018</color>
+    <color name="outline">#FF1F3A29</color>
+    <color name="emerald">#FF5CFF94</color>
+    <color name="emerald_pressed">#FF43D978</color>
+    <color name="emerald_ripple">#335CFF94</color>
+    <color name="on_emerald">#FF03170A</color>
+    <color name="text_primary">#FFEAF7EE</color>
+    <color name="text_secondary">#FF93AD9C</color>
+    <color name="amber">#FFFFC861</color>
+    <color name="amber_surface">#FF241C0C</color>
+    <color name="amber_outline">#FF4D3C18</color>
+    <color name="red">#FFFF8A80</color>
+    <color name="idle_dot">#FF4E6257</color>
+</resources>
