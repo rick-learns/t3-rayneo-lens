@@ -19,6 +19,8 @@
     <string name="settings_bridge_url">Bridge URL</string>
     <string name="settings_bridge_url_hint">https://your-host.ts.net</string>
     <string name="settings_token">Access token</string>
+    <string name="settings_remote_stt">Allow bridge voice fallback</string>
+    <string name="settings_remote_stt_help">Off by default. When enabled, sends raw voice audio to your bridge if the on-phone model is unavailable.</string>
     <string name="settings_test">Test connection</string>
     <string name="settings_battery">Keep T3 RayNeo Lens running</string>
     <string name="settings_battery_help">Android may pause T3 RayNeo Lens to save power. Open Battery and choose Unrestricted.</string>

@@ -4,6 +4,21 @@ An unofficial, ultra-lean standalone Android companion and zero-dependency Node 
 
 > **Disclaimer:** Unofficial community project intended **only for your own glasses**. Not affiliated with, endorsed by, or sponsored by RayNeo, T3 Code, or Tailscale. See [SECURITY.md](SECURITY.md) before deploying.
 
+## Preview
+
+### Rendered HUD Shot (`Save HUD Shot` / say *"save that"*)
+
+![T3 RayNeo Lens HUD Shot](docs/hud-shot.png)
+
+### Companion App (1-Screen Main UI & Live Model Settings)
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/app-main.png" alt="T3 RayNeo Lens main screen" width="320" /><br /><sub><b>Main screen</b> — one-tap connect, live glasses battery, local Whisper, HUD Shot saver</sub></td>
+    <td align="center"><img src="docs/app-settings.png" alt="T3 RayNeo Lens settings sheet" width="320" /><br /><sub><b>Settings</b> — live T3 model & thinking picker, follow-up window, private bridge</sub></td>
+  </tr>
+</table>
+
 ## How It Works
 
 ```text
@@ -21,6 +36,8 @@ Node 24 bridge (bridge/server.mjs, built-in node:sqlite, zero npm deps)
 ```
 
 > **Note on HUD Shot & Privacy:** RayNeo iO hardware has no camera and stock firmware has no framebuffer readback over Bluetooth. **Save HUD Shot** redraws the last prompt and reply as a monochrome-green waveguide card in `Pictures/RayNeoHUD` (shared media visible to gallery apps and any cloud photo backup you have enabled).
+
+> **Note on Voice Privacy:** Audio stays on your phone by default via local `sherpa-onnx` Whisper. Remote `/transcribe` fallback to your bridge is **off by default** and must be explicitly enabled in Settings.
 
 > **Note on Bluetooth Pairing:** The app preserves an existing bound phone ID from classic-bonded glasses so you do not have to unbind the official RayNeo app. Only pair and connect your own glasses.
 

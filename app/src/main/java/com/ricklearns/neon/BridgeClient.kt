@@ -145,11 +145,14 @@ class BridgeClient private constructor(private val context: Context) : Assistant
         if (pending.isEmpty()) stopWaiting()
     }
 
-    override suspend fun transcribeFallback(wavBytes: ByteArray): String? = try {
-        call("POST", "transcribe", body = wavBytes.toRequestBody(WAV), timeoutSeconds = 20).string("text")
-    } catch (e: BridgeException) {
-        Log.w(TAG, "Remote transcription failed: ${e.kind}")
-        null
+    override suspend fun transcribeFallback(wavBytes: ByteArray): String? {
+        if (!AppState.current.remoteSttFallback) return null
+        return try {
+            call("POST", "transcribe", body = wavBytes.toRequestBody(WAV), timeoutSeconds = 20).string("text")
+        } catch (e: BridgeException) {
+            Log.w(TAG, "Remote transcription failed: ${e.kind}")
+            null
+        }
     }
 
     // ---- Settings ----

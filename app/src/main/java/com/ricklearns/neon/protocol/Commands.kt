@@ -1,7 +1,9 @@
 // Copyright (c) 2026 T3 RayNeo Lens contributors
 // Copyright (c) 2026 RayNeo iO HUD contributors
-// SPDX-License-Identifier: MIT
-// Independent Kotlin wire-command encoders; see NOTICE for protocol references.
+// Copyright 2026 Tobi1chi
+// SPDX-License-Identifier: Apache-2.0
+// Adapted from OpenRayneo Android/Swift and rayneo-io-hud; 0x0D assistant JSON encoders
+// (assistantVad..assistantAnswer) are independent Kotlin encoders of documented wire shapes. See NOTICE.
 package com.ricklearns.neon.protocol
 
 import kotlinx.serialization.json.*

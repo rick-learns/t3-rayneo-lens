@@ -30,7 +30,7 @@ data class RetryStatus(val phase: RetryPhase = RetryPhase.IDLE, val attempt: Int
     val searching get() = phase == RetryPhase.ATTEMPTING || phase == RetryPhase.WAITING
 }
 
-/** The glasses reconnect policy: a fast budget, then retries forever with a capped backoff; see docs/rayneo-protocol.md §9. */
+/** The glasses reconnect policy: a fast budget, then background retries forever with a capped backoff. */
 object ReconnectPolicy {
     /** Attempts before the link drops to background (cheap) retries. The protocol's own supervisor stops here. */
     const val FAST_ATTEMPTS = 3

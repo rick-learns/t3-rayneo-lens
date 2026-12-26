@@ -1,7 +1,8 @@
 // Copyright (c) 2026 T3 RayNeo Lens contributors
 // Copyright (c) 2026 RayNeo iO HUD contributors
-// SPDX-License-Identifier: MIT
-// Independent Kotlin wire-event decoders; see NOTICE for protocol references.
+// Copyright 2026 Tobi1chi
+// SPDX-License-Identifier: Apache-2.0
+// Adapted from OpenRayneo and rayneo-io-hud frame parsing; modified for T3 RayNeo Lens. See NOTICE.
 package com.ricklearns.neon.protocol
 
 import kotlinx.serialization.json.*

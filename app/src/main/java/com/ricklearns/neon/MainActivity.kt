@@ -20,6 +20,7 @@ import android.view.WindowInsets
 import android.widget.AdapterView
 import android.widget.ArrayAdapter
 import android.widget.Button
+import android.widget.CheckBox
 import android.widget.EditText
 import android.widget.RadioButton
 import android.widget.RadioGroup
@@ -194,7 +195,7 @@ class MainActivity : Activity() {
             SttStatus.READY -> "Voice: on this phone" to false
             SttStatus.LOADING -> "Voice: getting ready…" to false
             SttStatus.DOWNLOADING -> "Downloading ${s.sttDownloadProgress}%" to false
-            SttStatus.MISSING -> "Voice: via ${s.bridgeName} · $download" to true
+            SttStatus.MISSING -> (if (s.remoteSttFallback) "Voice: via ${s.bridgeName} · $download" else "Voice: $download") to true
             SttStatus.FAILED -> "${s.sttError ?: "Download failed"} · Retry" to true
         }
         text(R.id.voice_chip, label.takeIf { s.enabled && s.hasGlasses })
@@ -270,7 +271,7 @@ class MainActivity : Activity() {
         val choices = s.setupChoices
         picker = AlertDialog.Builder(this)
             .setTitle("Which glasses are yours?")
-            .setItems(choices.map { "${it.name} (${it.bleAddress.takeLast(5)})" }.toTypedArray()) { _, i ->
+            .setItems(choices.map { "${it.name} (${it.bleAddress})" }.toTypedArray()) { _, i ->
                 NeonService.start(this, NeonService.ACTION_PICK) { putExtra(NeonService.EXTRA_BLE_ADDRESS, choices[i].bleAddress) }
             }
             .setOnCancelListener { NeonService.turnOff(this) }
@@ -523,19 +524,34 @@ private class SettingsDialog(
 
     private fun typedUrl() = url.text.toString().trim().trimEnd('/')
 
-    /** Blank means "keep the saved one", so the token itself is never put on screen. */
-    private fun typedToken() = token.text.toString().trim().ifEmpty { AppState.current.bridgeToken }
+    private fun sameOrigin(a: String, b: String): Boolean {
+        val ua = BridgeClient.parseUrl(a) ?: return false
+        val ub = BridgeClient.parseUrl(b) ?: return false
+        return ua.scheme == ub.scheme && ua.host.equals(ub.host, ignoreCase = true) && ua.port == ub.port
+    }
+
+    /** Blank reuses the saved token ONLY for the same bridge origin, so a token can never cross hosts. */
+    private fun typedToken(candidateUrl: String = typedUrl()): String {
+        val entered = token.text.toString().trim()
+        if (entered.isNotEmpty()) return entered
+        return if (sameOrigin(candidateUrl, AppState.current.bridgeUrl)) AppState.current.bridgeToken else ""
+    }
 
     private fun setUpBridge() {
         url.setText(AppState.current.bridgeUrl)
         token.isSaveEnabled = false
         showTokenHint()
+        findViewById<CheckBox>(R.id.remote_stt_fallback).apply {
+            isChecked = AppState.current.remoteSttFallback
+            setOnCheckedChangeListener { _, checked -> AppState.update { it.copy(remoteSttFallback = checked) } }
+        }
         val button = findViewById<View>(R.id.test_connection)
         button.setOnClickListener {
             button.isEnabled = false
             say(testStatus, "Testing…")
             scope.launch {
-                val (ok, message) = bridge.testConnection(typedUrl(), typedToken())
+                val targetUrl = typedUrl()
+                val (ok, message) = bridge.testConnection(targetUrl, typedToken(targetUrl))
                 say(testStatus, message, if (ok) R.color.emerald else R.color.red)
                 button.isEnabled = true
                 if (ok) {
@@ -554,7 +570,7 @@ private class SettingsDialog(
     private fun saveBridge(): Boolean {
         val before = AppState.current
         val newUrl = typedUrl().takeIf { BridgeClient.parseUrl(it) != null } ?: before.bridgeUrl
-        val newToken = typedToken()
+        val newToken = typedToken(newUrl)
         if (newUrl == before.bridgeUrl && newToken == before.bridgeToken) return false
         AppState.setBridge(newUrl, newToken)
         token.text.clear()

@@ -29,6 +29,7 @@ data class NeonState(
     val bridgeUrl: String = "",
     val bridgeToken: String = "",
     val followupSeconds: Int = AppState.DEFAULT_FOLLOWUP_SECONDS,
+    val remoteSttFallback: Boolean = false,
     val bridgeConfig: BridgeConfig? = null,
     val lastExchange: Exchange? = null,
     /** Model that produced [lastExchange], so a later HUD shot is labelled correctly after a switch. */
@@ -133,6 +134,7 @@ object AppState {
             bridgeUrl = p.getString("bridgeUrl", null)?.ifBlank { null } ?: BuildConfig.BRIDGE_URL,
             bridgeToken = p.getString("bridgeToken", null)?.ifBlank { null } ?: BuildConfig.BRIDGE_TOKEN,
             followupSeconds = p.getInt("followupSeconds", DEFAULT_FOLLOWUP_SECONDS),
+            remoteSttFallback = p.getBoolean("remoteSttFallback", false),
             bridgeConfig = p.json("bridgeConfig") { BridgeJson.config(it) },
             lastExchange = p.json("lastExchange", ::exchangeFromJson),
             lastExchangeModel = p.getString("lastExchangeModel", null),
@@ -238,6 +240,7 @@ object AppState {
         on({ it.bridgeUrl }) { putString("bridgeUrl", it) }
         on({ it.bridgeToken }) { putString("bridgeToken", it) }
         on({ it.followupSeconds }) { putInt("followupSeconds", it) }
+        on({ it.remoteSttFallback }) { putBoolean("remoteSttFallback", it) }
         on({ it.bridgeConfig }) { putString("bridgeConfig", it?.let(BridgeJson::encode)?.toString()) }
         on({ it.lastExchange }) { putString("lastExchange", it?.let(::exchangeToJson)?.toString()) }
         on({ it.lastExchangeModel }) { putString("lastExchangeModel", it) }
@@ -266,18 +269,24 @@ object AppState {
     )
 }
 
-/** Linear-time markdown link stripper `[label](url)` -> `label`. */
+/** Strictly linear-time O(n) markdown link stripper `[label](url)` -> `label`. */
 private fun stripMarkdownLinks(text: String): String {
     val out = StringBuilder(text.length)
     var i = 0
+    var noMoreCloseBracket = false
+    var noMoreCloseParen = false
     while (i < text.length) {
-        if (text[i] == '[') {
+        if (!noMoreCloseBracket && !noMoreCloseParen && text[i] == '[') {
             val closeBracket = text.indexOf(']', i + 1)
-            if (closeBracket > i + 1 && closeBracket + 1 < text.length && text[closeBracket + 1] == '(') {
+            if (closeBracket == -1) {
+                noMoreCloseBracket = true
+            } else if (closeBracket > i + 1 && closeBracket + 1 < text.length && text[closeBracket + 1] == '(') {
                 val nextOpen = text.indexOf('[', i + 1)
                 if (nextOpen == -1 || nextOpen > closeBracket) {
                     val closeParen = text.indexOf(')', closeBracket + 2)
-                    if (closeParen > closeBracket + 2) {
+                    if (closeParen == -1) {
+                        noMoreCloseParen = true
+                    } else if (closeParen > closeBracket + 2) {
                         out.append(text, i + 1, closeBracket)
                         i = closeParen + 1
                         continue

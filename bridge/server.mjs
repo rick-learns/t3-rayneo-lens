@@ -37,14 +37,20 @@ export function loadPresets(filePath) {
 function stripMarkdownLinks(text) {
   let out = '';
   let i = 0;
+  let noMoreCloseBracket = false;
+  let noMoreCloseParen = false;
   while (i < text.length) {
-    if (text[i] === '[') {
+    if (!noMoreCloseBracket && !noMoreCloseParen && text[i] === '[') {
       const closeBracket = text.indexOf(']', i + 1);
-      if (closeBracket > i + 1 && text[closeBracket + 1] === '(') {
+      if (closeBracket === -1) {
+        noMoreCloseBracket = true;
+      } else if (closeBracket > i + 1 && text[closeBracket + 1] === '(') {
         const nextOpen = text.indexOf('[', i + 1);
         if (nextOpen === -1 || nextOpen > closeBracket) {
           const closeParen = text.indexOf(')', closeBracket + 2);
-          if (closeParen > closeBracket + 2) {
+          if (closeParen === -1) {
+            noMoreCloseParen = true;
+          } else if (closeParen > closeBracket + 2) {
             out += text.slice(i + 1, closeBracket);
             i = closeParen + 1;
             continue;
@@ -183,6 +189,8 @@ export function createBridge({
   presets = DEFAULT_PRESETS, runner, clock = Date.now, askWaitMs = 35_000, maxTurns = 500,
 } = {}) {
   if (!threadId || threadId.startsWith('-')) throw new Error('Thread ID required');
+  if (!Number.isInteger(maxTurns) || maxTurns < 1) throw new Error('maxTurns must be a positive integer');
+  if (!Number.isInteger(askWaitMs) || askWaitMs < 1) throw new Error('askWaitMs must be a positive integer');
   const validToken = validateToken(token);
   const auth = Buffer.from('Bearer ' + validToken);
   const db = openStore(dbPath);

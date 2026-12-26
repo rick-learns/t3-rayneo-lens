@@ -135,6 +135,21 @@
                 android:imeOptions="actionDone|flagNoPersonalizedLearning"
                 android:inputType="textPassword" />
 
+            <CheckBox
+                android:id="@+id/remote_stt_fallback"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:buttonTint="@color/emerald"
+                android:text="@string/settings_remote_stt"
+                android:textColor="@color/text_primary"
+                android:textSize="15sp" />
+
+            <TextView
+                style="@style/Neon.Text.Small"
+                android:layout_marginTop="2dp"
+                android:text="@string/settings_remote_stt_help" />
+
             <Button
                 android:id="@+id/test_connection"
                 style="@style/Neon.Button"

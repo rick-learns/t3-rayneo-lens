@@ -48,7 +48,7 @@ data class BridgeConfig(
 )
 
 interface AssistantBridge {
-    /** Submit a prompt; waits up to ~18s on the bridge before returning status="working". */
+    /** Submit a prompt; waits up to ~35s on the bridge before returning status="working". */
     suspend fun ask(requestId: String, prompt: String): AskResponse
     /** Poll a specific pending requestId after a 202 working handoff. */
     suspend fun poll(requestId: String): AskResponse

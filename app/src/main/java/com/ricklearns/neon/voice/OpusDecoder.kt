@@ -1,5 +1,8 @@
-// Copyright (c) 2026 RayNeo iO HUD contributors (MIT)
-// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 T3 RayNeo Lens contributors
+// Copyright (c) 2026 RayNeo iO HUD contributors
+// Copyright 2026 Tobi1chi
+// SPDX-License-Identifier: Apache-2.0
+// MediaCodec OpusHead/CSD setup adapted from OpenRayneo PromptAudio.kt; modified for T3 RayNeo Lens. See NOTICE.
 package com.ricklearns.neon.voice
 
 import android.media.AudioFormat

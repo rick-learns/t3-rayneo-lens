@@ -45,6 +45,8 @@ test('health is minimal, all other routes require exact bearer, weak tokens and 
   assert.throws(() => createBridge({ threadId: 'th', token: '' }));
   assert.throws(() => createBridge({ threadId: 'th', token: 'too-short' }));
   assert.throws(() => createBridge({ threadId: 'th', token: 'replace-with-openssl-rand-hex-32' }));
+  assert.throws(() => createBridge({ threadId: 'th', token: TEST_TOKEN, maxTurns: 0 }));
+  assert.throws(() => createBridge({ threadId: 'th', token: TEST_TOKEN, maxTurns: Number.NaN }));
   assert.throws(() => checkBindHost('0.0.0.0', false));
   assert.doesNotThrow(() => checkBindHost('127.0.0.1', false));
   assert.doesNotThrow(() => checkBindHost('::1', false));

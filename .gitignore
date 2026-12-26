@@ -9,6 +9,7 @@ keystore.properties
 *.jks
 *.keystore
 app/libs/*.aar
+app/libs/*.aar.part
 *.apk
 *.aab
 *.onnx
@@ -21,6 +22,7 @@ bridge/.data/
 bridge/shots/
 .env
 .env.*
+*.env
 !.env.example
 bridge/.env
 bridge/.env.*
